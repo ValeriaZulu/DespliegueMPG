@@ -42,7 +42,7 @@ st.title("🚗 Predicción de Rendimiento de Combustible")
 st.markdown(
     """
     Bienvenido a la herramienta de estimación de consumo de combustible.
-    Esta aplicación utiliza un modelo predictivo optimizado de **Árbol de Decisión**
+    Esta aplicación utiliza un modelo predictivo optimizado de **Regresión Lineal**
     para calcular las Millas Por Galón (MPG) estimadas de un vehículo basándose en sus especificaciones.
     """
 )
