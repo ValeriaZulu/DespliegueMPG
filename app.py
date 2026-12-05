@@ -133,4 +133,4 @@ if model is not None:
         except Exception as e:
             st.error(f"Ocurrió un error al procesar la predicción: {e}")
 else:
-    st.warning("⚠️ Por favor, asegúrate de que el archivo 'decision_tree_model.joblib' esté en el mismo directorio que este script para que funcione la app.")
+    st.warning("⚠️ Por favor, asegúrate de que el archivo 'linear_regression_model.joblib' esté en el mismo directorio que este script para que funcione la app.")
