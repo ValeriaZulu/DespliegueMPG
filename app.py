@@ -52,10 +52,10 @@ st.markdown(
 def cargar_modelo():
     try:
         return joblib.load(
-            'decision_tree_model.joblib'
+            'linear_regression_model.joblib'
         )  # El pipeline procesa internamente OneHotEncoder y StandardScaler
     except Exception as e:
-        st.error(f"Error al cargar el archivo 'decision_tree_model.joblib': {e}")
+        st.error(f"Error al cargar el archivo 'linear_regression_model.joblib': {e}")
         return None
 
 model = cargar_modelo()
