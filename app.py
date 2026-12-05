@@ -41,8 +41,8 @@ st.markdown("""
 st.title("🚗 Predicción de Rendimiento de Combustible")
 st.markdown(
     """
-    Bienvenido a la herramienta de estimación de consumo de combustible. 
-    Esta aplicación utiliza un modelo predictivo optimizado de **Árbol de Decisión** 
+    Bienvenido a la herramienta de estimación de consumo de combustible.
+    Esta aplicación utiliza un modelo predictivo optimizado de **Árbol de Decisión**
     para calcular las Millas Por Galón (MPG) estimadas de un vehículo basándose en sus especificaciones.
     """
 )
@@ -51,7 +51,9 @@ st.markdown(
 @st.cache_resource
 def cargar_modelo():
     try:
-        return joblib.load('decision_tree_model.joblib')
+        return joblib.load(
+            'decision_tree_model.joblib'
+        )  # El pipeline procesa internamente OneHotEncoder y StandardScaler
     except Exception as e:
         st.error(f"Error al cargar el archivo 'decision_tree_model.joblib': {e}")
         return None
@@ -61,10 +63,10 @@ model = cargar_modelo()
 if model is not None:
     st.subheader("🔧 Especificaciones del Vehículo")
     st.write("Ajusta los parámetros para obtener la predicción instantánea:")
-    
+
     # Crear columnas para organizar los controles interactivos
     col1, col2 = st.columns(2)
-    
+
     with col1:
         cylinders = st.selectbox(
             "Número de Cilindros",
@@ -72,7 +74,7 @@ if model is not None:
             index=1,  # Defecto en 4
             help="Cantidad de cilindros del motor del vehículo."
         )
-        
+
         weight = st.slider(
             "Peso del Vehículo (lbs)",
             min_value=1500,
@@ -81,7 +83,8 @@ if model is not None:
             step=50,
             help="Peso bruto del auto expresado en libras."
         )
-        
+
+    with col2:
         acceleration = st.slider(
             "Aceleración (0-60 mph en segundos)",
             min_value=8.0,
@@ -91,17 +94,6 @@ if model is not None:
             help="Tiempo en segundos que tarda en acelerar de 0 a 60 millas por hora."
         )
 
-    with col2:
-        model_year = st.slider(
-            "Año del Modelo (1970 - 1982)",
-            min_value=70,
-            max_value=82,
-            value=76,
-            step=1,
-            format="19%d",
-            help="Año de fabricación del modelo (rango del dataset)."
-        )
-        
         origin = st.radio(
             "Región de Origen",
             options=['usa', 'europe', 'japan'],
@@ -112,20 +104,19 @@ if model is not None:
 
     # Crear el botón para ejecutar la predicción
     if st.button("⚡ Calcular Rendimiento Estimado"):
-        # Construir el DataFrame de entrada con las variables originales de entrenamiento
-        # Nota: El pipeline de scikit-learn se encarga del preprocesamiento interno (OneHotEncoder y StandardScaler)
+        # Construir el DataFrame de entrada con las variables originales del entrenamiento (sin model_year)
+        # Nota: El pipeline de scikit-learn se encarga del preprocesamiento interno
         input_data = pd.DataFrame({
             'cylinders': [cylinders],
             'weight': [weight],
             'acceleration': [acceleration],
-            'model_year': [model_year],
             'origin': [origin]
         })
-        
+
         try:
             # Ejecutar la predicción con el Pipeline completo
             prediction = model.predict(input_data)[0]
-            
+
             # Mostrar el resultado bonito en la interfaz
             st.markdown(f"""
                 <div class="result-card">
@@ -138,7 +129,7 @@ if model is not None:
                     </span>
                 </div>
             """, unsafe_allow_html=True)
-            
+
         except Exception as e:
             st.error(f"Ocurrió un error al procesar la predicción: {e}")
 else:
